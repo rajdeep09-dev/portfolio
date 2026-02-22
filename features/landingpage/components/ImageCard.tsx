@@ -21,8 +21,12 @@ const ImageCard = () => {
 ];
 
   return (
-    <div className=' bg-gray-700' >
-        <Skiper16 projectz={projects} />
+    <div className="w-full py-12 relative z-10">
+        <div className="container mx-auto px-4 max-w-7xl">
+            <div className="rounded-2xl overflow-hidden shadow-2xl glass p-4 md:p-8">
+                <Skiper16 projectz={projects} />
+            </div>
+        </div>
     </div>
   )
 }
