@@ -1,6 +1,5 @@
 "use client"
 import ShimmerText from '@/components/kokonutui/shimmer-text';
-import { TextLoop } from '@/components/motion-primitives/text-loop';
 import { Carousel_002 } from '@/components/ui/skiper-ui/skiper48';
 import React, { useState } from 'react'
 
@@ -34,28 +33,40 @@ const SuffelCard = () => {
     // ... more images 	
   ];
   return (
-    <div
-      style={{
-      background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #0d1a36 100%)",
-    }}
-    className=' w-full flex  pt-10  ' >
-      <div className=' w-full grid grid-cols-3 ' >
- <ShimmerText className=' text-7xl' text={images[cIn].alt.split(" ")[0]} />
-       <Carousel_002
-       className=' '
-       cIndex={(i)=>{setcIn(i)}}
-      images={images}
-      showPagination={true}
-      showNavigation={true}
-      loop={true}
-      //autoplay={true}
-      spaceBetween={40}
-    />
-   
-    <ShimmerText className=' text-amber-300 text-7xl' text={images[cIn].alt.split(" ")[1]} />
-      </div>
-   
-      
+    <div className='w-full py-24 relative z-10'>
+       <div className="container mx-auto px-4 max-w-7xl">
+         <div className="glass rounded-2xl p-6 md:p-12 shadow-2xl">
+           <div className='flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12'>
+
+             <div className="flex-1 text-center md:text-right">
+                <ShimmerText
+                  className='text-3xl md:text-5xl lg:text-7xl font-bold tracking-tighter'
+                  text={images[cIn].alt.split(" ")[0]}
+                />
+             </div>
+
+             <div className="flex-shrink-0 w-full md:w-auto max-w-sm">
+                <Carousel_002
+                  className=''
+                  cIndex={(i)=>{setcIn(i)}}
+                  images={images}
+                  showPagination={true}
+                  showNavigation={true}
+                  loop={true}
+                  spaceBetween={40}
+                />
+             </div>
+
+             <div className="flex-1 text-center md:text-left">
+                <ShimmerText
+                  className='text-3xl md:text-5xl lg:text-7xl font-bold tracking-tighter text-amber-300'
+                  text={images[cIn].alt.split(" ")[1] || ""}
+                />
+             </div>
+
+           </div>
+         </div>
+       </div>
     </div>
   )
 }

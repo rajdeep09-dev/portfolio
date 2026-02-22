@@ -57,15 +57,13 @@ export default function CardFlip({
             "absolute inset-0 h-full w-full",
             "[backface-visibility:hidden] [transform:rotateY(0deg)]",
             "overflow-hidden rounded-2xl",
-            "bg-zinc-50 dark:bg-zinc-900",
-            "border border-zinc-200 dark:border-zinc-800/50",
-            "shadow-xs dark:shadow-lg",
+            "glass",
             "transition-all duration-700",
-            "group-hover:shadow-lg dark:group-hover:shadow-xl",
+            "group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
             isFlipped ? "opacity-0" : "opacity-100"
           )}
         >
-          <div className="relative h-full overflow-hidden bg-gradient-to-b from-zinc-100 to-white dark:from-zinc-900 dark:to-black">
+          <div className="relative h-full overflow-hidden">
             <div className="absolute inset-0 flex items-start justify-center pt-24">
               <div className="relative flex h-[100px] w-[200px] items-center justify-center">
                 {[...Array(10)].map((_, i) => (
@@ -91,10 +89,10 @@ export default function CardFlip({
           <div className="absolute right-0 bottom-0 left-0 p-5">
             <div className="flex items-center justify-between gap-3">
               <div className="space-y-1.5">
-                <h3 className="font-semibold text-lg text-zinc-900 leading-snug tracking-tighter transition-all duration-500 ease-out-expo group-hover:translate-y-[-4px] dark:text-white">
+                <h3 className="font-semibold text-lg text-white leading-snug tracking-tighter transition-all duration-500 ease-out-expo group-hover:translate-y-[-4px]">
                   {title}
                 </h3>
-                <p className="line-clamp-2 text-sm text-zinc-600 tracking-tight transition-all delay-[50ms] duration-500 ease-out-expo group-hover:translate-y-[-4px] dark:text-zinc-200">
+                <p className="line-clamp-2 text-sm text-zinc-300 tracking-tight transition-all delay-[50ms] duration-500 ease-out-expo group-hover:translate-y-[-4px]">
                   {subtitle}
                 </p>
               </div>
@@ -102,10 +100,10 @@ export default function CardFlip({
                 <div
                   className={cn(
                     "absolute inset-[-8px] rounded-lg transition-opacity duration-300",
-                    "bg-gradient-to-br from-orange-500/20 via-orange-500/10 to-transparent"
+                    "bg-gradient-to-br from-white/20 via-white/10 to-transparent"
                   )}
                 />
-                <Repeat2 className="group-hover/icon:-rotate-12 relative z-10 h-4 w-4 text-orange-500 transition-transform duration-300 group-hover/icon:scale-110" />
+                <Repeat2 className="group-hover/icon:-rotate-12 relative z-10 h-4 w-4 text-white transition-transform duration-300 group-hover/icon:scale-110" />
               </div>
             </div>
           </div>
@@ -117,21 +115,19 @@ export default function CardFlip({
             "absolute inset-0 h-full w-full",
             "[backface-visibility:hidden] [transform:rotateY(180deg)]",
             "rounded-2xl p-6",
-            "bg-gradient-to-b from-zinc-100 to-white dark:from-zinc-900 dark:to-black",
-            "border border-zinc-200 dark:border-zinc-800",
-            "shadow-xs dark:shadow-lg",
+            "glass",
             "flex flex-col",
             "transition-all duration-700",
-            "group-hover:shadow-lg dark:group-hover:shadow-xl",
+            "group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]",
             isFlipped ? "opacity-100" : "opacity-0"
           )}
         >
           <div className="flex-1 space-y-6">
             <div className="space-y-2">
-              <h3 className="font-semibold text-xl text-zinc-900 leading-snug tracking-tight transition-all duration-500 ease-out-expo group-hover:translate-y-[-2px] dark:text-white">
+              <h3 className="font-semibold text-xl text-white leading-snug tracking-tight transition-all duration-500 ease-out-expo group-hover:translate-y-[-2px]">
                 {title}
               </h3>
-              <p className="line-clamp-2 text-4xl text-zinc-600 tracking-tight transition-all duration-500 ease-out-expo group-hover:translate-y-[-2px] dark:text-zinc-400">
+              <p className="line-clamp-2 text-4xl text-zinc-300 tracking-tight transition-all duration-500 ease-out-expo group-hover:translate-y-[-2px]">
                 {description}
               </p>
             </div>
@@ -139,7 +135,7 @@ export default function CardFlip({
             <div className={ features.length <= 5 ? `space-y-2  flex flex-col `:` grid grid-cols-2 `}>
               {features.map((feature, index) => (
                 <div
-                  className="flex items-center gap-2 text-lg text-zinc-700 transition-all duration-500 dark:text-zinc-300"
+                  className="flex items-center gap-2 text-lg text-zinc-300 transition-all duration-500"
                   key={feature}
                   style={{
                     transform: isFlipped

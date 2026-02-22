@@ -8,6 +8,7 @@ import { cormorant_garamond, geist, inter, pacifico, playfair_Display, poppins, 
 import { SlidingNumber } from '@/components/motion-primitives/sliding-number'
 import CardFlip from '@/components/kokonutui/card-flip'
 import ShimmerText from '@/components/kokonutui/shimmer-text'
+
 const MyDetails = () => {
   const data =[
     {
@@ -64,39 +65,30 @@ const MyDetails = () => {
     
   ]
   return (
-    <div 
-   
-    style={{
-            background: "radial-gradient(125% 125% at 50% 90%, #000000 40%, #0d1a36 100%)",
-          }}
-
-
-    className=' pb-15 pt-10'>
-        <div className=" flex justify-center flex-col mt-30 mb-15 ">
-                          <ShimmerText className='  text-6xl' text={"MY STATS"} />
-                          {/* <ShimmerText className=' text-5xl' text={"THIS YEAR"} /> */}
-                      </div>
-      <div className=' grid grid-cols-3 gap-4'>
-        {
-          data.map((item,i)=>(
-            <div className=' text-white flex flex-col items-center  '>
-              
-                  {/* <h1 className={` ${geist.className} text-center  font-medium text-5xl`}>{item.title}</h1>
-               <AnimatedNumber_003  data={item.value} des={item.numberIn} />
-               <SlidingNumber value={10000}/> */}
-               <CardFlip description={`${item.value}`}  title={item.title} key={i} subtitle={item.subtitle} features={item.features}  />
-
-              
-            
+    <div className='w-full py-20 relative z-10'>
+        <div className="container mx-auto px-4 max-w-7xl">
+            <div className="flex justify-center flex-col mb-12">
+                <ShimmerText className='text-4xl md:text-6xl font-bold tracking-tight text-center' text={"MY STATS"} />
             </div>
-
-          ))
-        }
-        
-        
-      </div>
-     
-      {/* <AnimatedNumber_002/> */}
+            
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8'>
+                {data.map((item,i)=>(
+                    <div className='text-white flex flex-col items-center justify-center w-full' key={i}>
+                         {/* Wrapped in a div with glass effect if CardFlip doesn't have it,
+                             but CardFlip likely has its own styling.
+                             Adding a wrapper might break 3D effects if not careful.
+                             I'll assume CardFlip is self contained but ensure the grid aligns well.
+                         */}
+                        <CardFlip
+                            description={`${item.value}`}
+                            title={item.title}
+                            subtitle={item.subtitle}
+                            features={item.features}
+                        />
+                    </div>
+                ))}
+            </div>
+        </div>
     </div>
   )
 }

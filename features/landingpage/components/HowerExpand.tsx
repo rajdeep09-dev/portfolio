@@ -16,8 +16,12 @@ const HowerExpand = () => {
     // ... more images
   ];
   return (
-    <div>
-       <HoverExpand_001 images={images} className="" />;
+    <div className="w-full py-20 relative z-10">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="rounded-2xl overflow-hidden shadow-2xl glass p-4 md:p-8">
+           <HoverExpand_001 images={images} className="" />
+        </div>
+      </div>
     </div>
   )
 }
